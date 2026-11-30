@@ -15,14 +15,10 @@
         let przycisk = document.getElementById("pokaz");
         let galeria = document.getElementById("galeria");
         let podglad = document.getElementById("podglad");
-
         function miniatury(){
             if (galeria.children.length === 0) {
-
                 for (let i = 0; i < zdjecia.length; i++) {
-
                     let miniatura = document.createElement("img");
-
                     miniatura.src = zdjecia[i];
                     miniatura.width = 150;
                     miniatura.alt = "Zdjęcie " + (i + 1);
@@ -30,7 +26,6 @@
                     miniatura.addEventListener("click", function() {
                         podglad.src = miniatura.src;
                     });
-
                     galeria.appendChild(miniatura);
                 }
             }
