@@ -1,0 +1,35 @@
+<html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="pokaz" onclick="miniatury()">Pokaż galerię</button>
+    <div id="galeria"></div>
+    <img id="podglad" src="images/main.jpg" alt="Podgląd zdjęcia" width="500">
+    <script>
+        let zdjecia = ["images/1.jpg", "images/2.jpg", "images/3.jpg", "images/4.jpg"];
+        let przycisk = document.getElementById("pokaz");
+        let galeria = document.getElementById("galeria");
+        let podglad = document.getElementById("podglad");
+        function miniatury(){
+            if (galeria.children.length === 0) {
+                for (let i = 0; i < zdjecia.length; i++) {
+                    let miniatura = document.createElement("img");
+                    miniatura.src = zdjecia[i];
+                    miniatura.width = 150;
+                    miniatura.alt = "Zdjęcie " + (i + 1);
+
+                    miniatura.addEventListener("click", function() {
+                        podglad.src = miniatura.src;
+                    });
+                    galeria.appendChild(miniatura);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
