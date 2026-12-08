@@ -6,15 +6,35 @@
     <title>Document</title>
 </head>
 <body>
-    <button onclick="pokaz()">Pokaż galerię</button>
-    <div id="galieria"></div>
-    <img src="https://tse2.mm.bing.net/th/id/OIP.ojRIuYHVLQkftd9PYHWqTAHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="gg" id="podgląd" height="250px">
+    <label>Zadanie: </label>
+    <input type="text" id="zadanie">
+    <button onclick="dodaj()" id="btn">Dodaj zadanie</button>
+    <ul id="zadania"></ul>
     <script>
-        let tab = [1,2,3,4];
-        function pokaz(){
-            let div = document.getElementById("galeria");
-            let el1 = document.createElement("img");
-            div.appendChild(el1)
+        function dodaj(){
+            let zadanie = document.getElementById("zadanie").value;
+            if(zadanie == ""){
+                return
+            }
+            let lista = document.getElementById("zadania");
+            let el = document.createElement("li");
+            let btn_us = document.createElement("button");
+            el.textContent=zadanie;
+            btn_us.textContent = "Usuń";
+            el.appendChild(btn_us);
+            lista.appendChild(el);
+            el.addEventListener("click", function(){
+                if(el.style.textDecoration === "line-through"){
+                    el.style.textDecoration = "none";
+                }else{
+                    el.style.textDecoration = 'line-through';
+                }
+            })
+            
+            btn_us.addEventListener("click", function(){
+                el.remove();
+            });
+            document.getElementById("zadanie").value = "";
         }
     </script>
 </body>
